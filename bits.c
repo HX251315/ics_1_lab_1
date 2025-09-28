@@ -19,7 +19,8 @@
  * Difficulty: 1
  */
 int bitAnd(int x, int y) {
-    return 2;
+
+    return ~(~x | ~y);
 }
 
 /*
@@ -30,7 +31,7 @@ int bitAnd(int x, int y) {
  *   Difficulty: 1
  */
 int bitXor(int x, int y) {
-    return 2;
+    return (~(~x & ~y)) & (~(x & y));
 }
 
 /*
@@ -50,7 +51,9 @@ int bitXor(int x, int y) {
  *   1 if x and y have the same sign , 0 otherwise.
  */
 int samesign(int x, int y) {
-    return 2;
+    if(!x && !y) return 1;
+    else if(!(x && y)) return 0;
+    return !((x >> 31) ^ (y >> 31));
 }
 
 /*
@@ -63,7 +66,29 @@ int samesign(int x, int y) {
  *   Difficulty: 4
  */
 int logtwo(int v) {
-    return 2;
+   int r = 0;
+    int shift;
+
+    shift = (v >= (1 << 16)) << 4;  // 如果 v >= 2^16, shift = 16，否则 0
+    v >>= shift;
+    r |= shift;
+
+    shift = (v >= (1 << 8)) << 3;   // 如果 v >= 2^8, shift = 8，否则 0
+    v >>= shift;
+    r |= shift;
+
+    shift = (v >= (1 << 4)) << 2;   // 如果 v >= 2^4, shift = 4，否则 0
+    v >>= shift;
+    r |= shift;
+
+    shift = (v >= (1 << 2)) << 1;   // 如果 v >= 2^2, shift = 2，否则 0
+    v >>= shift;
+    r |= shift;
+
+    shift = (v >= (1 << 1));        // 如果 v >= 2, shift = 1，否则 0
+    v >>= shift;
+    r |= shift;
+    return r;
 }
 
 /*
@@ -76,7 +101,14 @@ int logtwo(int v) {
  *    Difficulty: 2
  */
 int byteSwap(int x, int n, int m) {
-    return 2;
+    int nshift = n << 3;
+    int mshift = m << 3;
+    int nbyte = (x >> nshift) & 0xFF;
+    int mbyte = (x >> mshift) & 0xFF;
+    int mask = ~( (0xFF << nshift) | (0xFF << mshift) );
+    int cleared = x & mask;
+    int ans = cleared | (nbyte << mshift) | (mbyte << nshift);
+    return ans;
 }
 
 /*
@@ -88,7 +120,11 @@ int byteSwap(int x, int n, int m) {
  *   Difficulty: 3
  */
 unsigned reverse(unsigned v) {
-    return 2;
+    unsigned ans = 0;
+    for(int i = 0; (32 - i); i++) {
+        ans |= ((v >> i) & 1) << (31 - i);
+    }
+    return ans;
 }
 
 /*
@@ -100,6 +136,7 @@ unsigned reverse(unsigned v) {
  *   Difficulty: 3
  */
 int logicalShift(int x, int n) {
+    
     return 2;
 }
 
