@@ -1,4 +1,3 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/2U2evqzn)
 # DataLab
 
 ```
@@ -31,8 +30,6 @@ sudo apt-get remove gcc g++
 
 如果仍有问题，可以联系李甘助教获取服务器登陆信息，在服务器上完成本实验。
 
-<<<<<<< HEAD
-=======
 --------
 
 Python 编译环境已弃用，现在你不需要执行任何指令来配置，如果你第一次读到这个文档，请忽略这一部分。对于服务器用户，你不需要执行任何配置。
@@ -49,7 +46,6 @@ Python 编译环境已弃用，现在你不需要执行任何指令来配置，�
 
 --------
 
->>>>>>> cb55b9c (Initial commit)
 如果你想获得 VSCode 的最佳代码提示体验，请指定 `cStandard` 为 `gnu99`:
 
 ```json
